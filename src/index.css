@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Design System Tokens — Alice Portfolio (Dark & Light Themes)
+   Palette:
+     Dark:  Ink Black #0B0814 | Midnight Violet #171128
+            Cotton Candy #FC97B6 | Soft Periwinkle #A994F2 | Periwinkle #ACAAD1
+            Lavender #E9E3F0 | Lilac Ash #9F93AE
+     Light: #F5F0FA | #FFFFFF | #DB2777 | #7C3AED | #0891B2 | #1A1426 | #7A6B8A
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --bg-primary: #0b0814;
+  --bg-elevated: #171128;
+  --bg-surface: #171128;
+  --bg-surface-strong: #211938;
+  --bg-subtle: rgba(233, 227, 240, 0.04);
+  --bg-subtle-hover: rgba(169, 148, 242, 0.1);
+  --bg-glass: rgba(11, 8, 20, 0.9);
+  --sidebar-bg: #110c1f;
+  --input-bg: #0f0b1c;
+
+  /* Brand & Accent Palette (Exact User Tokens) */
+  --color-primary: #fc97b6;
+  --color-primary-hover: #f97ca3;
+  --color-secondary: #a994f2;
+  --color-secondary-hover: #967dec;
+  --color-tertiary: #acaad1;
+  --color-tertiary-hover: #9996c4;
+  --color-pink: #fc97b6;
+  --color-cyan: #acaad1;
+  --color-danger: #fc97b6;
+  --color-on-accent: #0b0814;
+
+  /* Soft Tints */
+  --accent-soft: rgba(169, 148, 242, 0.14);
+  --accent-soft-hover: rgba(169, 148, 242, 0.22);
+  --pink-soft: rgba(252, 151, 182, 0.14);
+  --cyan-soft: rgba(172, 170, 209, 0.16);
+  --danger-soft: rgba(252, 151, 182, 0.14);
+  --danger-border: rgba(252, 151, 182, 0.42);
+
+  /* Typography Colors */
+  --text-primary: #e9e3f0;
+  --text-muted: #9f93ae;
+
+  /* Borders */
+  --border-color: rgba(169, 148, 242, 0.3);
+  --border-soft: rgba(169, 148, 242, 0.15);
+  --border-strong: rgba(252, 151, 182, 0.6);
+  --border-media: rgba(233, 227, 240, 0.12);
+
+  /* Subtle Elevation Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-media: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --focus-ring: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--color-primary);
+
+  /* Subtle Background Grid */
+  --grid-line: rgba(169, 148, 242, 0.055);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", Courier, monospace;
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms var(--ease-smooth);
+  --transition-base: 220ms var(--ease-smooth);
+  --transition-slow: 340ms var(--ease-smooth);
+
+  /* Semantic Aliases */
+  --bg: var(--bg-primary);
+  --panel: var(--bg-surface);
+  --panel-strong: var(--bg-elevated);
+  --text: var(--text-primary);
+  --muted: var(--text-muted);
+  --primary: var(--color-primary);
+  --primary-strong: var(--color-primary-hover);
+  --purple: var(--color-secondary);
+  --purple-dark: var(--color-secondary-hover);
+  --pink: var(--color-pink);
+  --cyan: var(--color-cyan);
+  --primary-soft: var(--accent-soft);
+  --border: var(--border-color);
+  --shadow: var(--shadow-card);
+  --radius: var(--radius-lg);
+  --transition: var(--transition-base);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --bg-primary: #f5f0fa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-strong: #efe8f7;
+  --bg-subtle: rgba(26, 20, 38, 0.035);
+  --bg-subtle-hover: rgba(124, 58, 237, 0.08);
+  --bg-glass: rgba(245, 240, 250, 0.92);
+  --sidebar-bg: #fbf9fd;
+  --input-bg: #faf7fd;
+
+  /* Brand & Accent Palette (Exact User Tokens) */
+  --color-primary: #db2777;
+  --color-primary-hover: #be185d;
+  --color-secondary: #7c3aed;
+  --color-secondary-hover: #6d28d9;
+  --color-tertiary: #0891b2;
+  --color-tertiary-hover: #0e7490;
+  --color-pink: #db2777;
+  --color-cyan: #0891b2;
+  --color-danger: #db2777;
+  --color-on-accent: #ffffff;
+
+  /* Soft Tints */
+  --accent-soft: rgba(124, 58, 237, 0.1);
+  --accent-soft-hover: rgba(124, 58, 237, 0.16);
+  --pink-soft: rgba(219, 39, 119, 0.1);
+  --cyan-soft: rgba(8, 145, 178, 0.1);
+  --danger-soft: rgba(219, 39, 119, 0.1);
+  --danger-border: rgba(219, 39, 119, 0.34);
+
+  /* Typography Colors */
+  --text-primary: #1a1426;
+  --text-muted: #7a6b8a;
+
+  /* Borders */
+  --border-color: rgba(124, 58, 237, 0.28);
+  --border-soft: rgba(124, 58, 237, 0.13);
+  --border-strong: rgba(219, 39, 119, 0.55);
+  --border-media: rgba(26, 20, 38, 0.1);
+
+  /* Subtle Elevation Shadows */
+  --shadow-sm: 0 1px 2px rgba(26, 20, 38, 0.05);
+  --shadow-card: 0 2px 10px rgba(26, 20, 38, 0.05);
+  --shadow-hover: 0 8px 20px rgba(26, 20, 38, 0.09);
+  --shadow-media: 0 3px 10px rgba(26, 20, 38, 0.08);
+  --focus-ring: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--color-primary);
+
+  /* Subtle Background Grid */
+  --grid-line: rgba(124, 58, 237, 0.06);
+}
+
+/* ==========================================================================
+   Global Reset & Base Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

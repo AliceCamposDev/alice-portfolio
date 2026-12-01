@@ -1,17 +1,17 @@
-.projectGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  justify-items: center;
-  align-items: start;
-  padding: 1rem;
-  margin: 0 auto;
-  max-width: 1200px;
+.projects {
+  color: var(--text-primary);
 }
 
-.projects h3 {
-  font-size: 1.8rem;
-  margin-bottom: 1.5rem;
-  color: #ffffff;
-  text-shadow: 0 0 6px #c95fff;
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 480px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }

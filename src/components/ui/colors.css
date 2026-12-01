@@ -1,0 +1,99 @@
+.colors-demo {
+  padding: 28px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-family: var(--font-mono);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.colors-demo__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.colors-demo__header h1 {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.colors-demo__toggle {
+  padding: 9px 18px;
+  background: var(--color-primary);
+  color: var(--color-on-accent);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color var(--transition-fast);
+}
+
+.colors-demo__toggle:hover {
+  background: var(--color-primary-hover);
+}
+
+.colors-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.colors-demo__card {
+  background: var(--bg-elevated);
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+}
+
+.colors-demo__swatch {
+  width: 100%;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  margin-bottom: 10px;
+}
+
+.colors-demo__label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.colors-demo__var {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.colors-demo__hex {
+  font-size: 0.78rem;
+  background: var(--bg-subtle);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  margin-top: 8px;
+  color: var(--text-primary);
+}
+
+.colors-demo__showcase {
+  margin-top: 28px;
+  padding: 20px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.colors-demo__star--cyan {
+  color: var(--color-cyan);
+}
+
+.colors-demo__star--pink {
+  color: var(--color-pink);
+}

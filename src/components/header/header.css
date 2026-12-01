@@ -1,63 +1,88 @@
 .header {
   display: flex;
   align-items: center;
-  max-height: 200px;
-  margin-bottom: 40px;
-  gap: 20px;
-  padding-top: 50px;
-
+  gap: clamp(20px, 4vw, 36px);
+  color: var(--text-primary);
 }
 
 .header-img {
-  width: 50%;
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-.header-text {
-  width: 50%;
-  text-align: center;
-  text-shadow: 0 0 6px #c95fff;
+.avatar-frame {
+  height: 168px;
+  width: 168px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-media);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-base);
+}
+
+.avatar-frame:hover {
+  border-color: var(--color-primary);
 }
 
 .avatar {
-  height: 230px;
-  width: auto;
-  max-width: 100%;
-  border-radius: 50%;
-  animation: fly 3s ease-in-out infinite;
+  height: 92%;
+  width: 92%;
+  object-fit: contain;
+  animation: witchFloat 3.4s ease-in-out infinite;
+  will-change: transform;
 }
 
-@keyframes fly {
-  0% {
-    transform: translateY(0) rotate(0deg);
+@keyframes witchFloat {
+  0%,
+  100% {
+    transform: translateY(4px);
   }
   50% {
-    transform: translateY(-10px) rotate(2deg);
+    transform: translateY(-7px);
   }
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
+}
+
+.header-text {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.header-text h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.header-role {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  line-height: 1.8;
 }
 
 @media (max-width: 768px) {
   .header {
     flex-direction: column;
-    max-height: none;
+    text-align: center;
   }
-  
-  .header-img,
-  .header-text {
-    width: 100%;
-  }
-  
-  .avatar {
-    height: 200px;
-  }
-}
 
-@media (max-width: 600px) {
-  .avatar {
-    height: 150px;
+  .header-text {
+    text-align: center;
+  }
+
+  .avatar-frame {
+    height: 144px;
+    width: 144px;
   }
 }

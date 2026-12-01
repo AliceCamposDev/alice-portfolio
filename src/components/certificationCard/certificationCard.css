@@ -1,20 +1,103 @@
-
-.certificationCard{
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 300px;
-    background-color: #161625;
-    overflow: hidden;
-    border-radius: 1.5rem;
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
-.imgContainer{
-    height: fit-content;
-    height: 160px;
+
+.cert-card--interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
 }
 
-.imgContainer img{
-    height: 100%;
+.cert-card--placeholder {
+  border-style: dashed;
+  border-color: var(--border-soft);
+  background: var(--bg-subtle);
+  opacity: 0.65;
+}
 
+.cert-card__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.cert-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.cert-card--interactive:hover .cert-card__media img {
+  transform: scale(1.03);
+}
+
+.cert-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.cert-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  text-align: left;
+}
+
+.cert-card__badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.cert-card__title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.cert-card--placeholder .cert-card__title {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.cert-card__cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.cert-card--interactive:hover .cert-card__cta {
+  color: var(--color-primary);
 }

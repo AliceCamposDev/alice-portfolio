@@ -1,16 +1,22 @@
-import kuromi from "/public/assets/project_thumb/kuromi.png";
 import "./header.css";
 
 export default function Header() {
   return (
-    <header className="header">
+    <header className="header section-card">
       <div className="header-img">
-        <img src={kuromi} alt="kuromi" className="avatar" />
+        <div className="avatar-frame">
+          <img
+            src="/assets/project_thumb/kuromi.png"
+            alt="Alice Campos avatar"
+            className="avatar"
+          />
+        </div>
       </div>
+
       <div className="header-text">
         <h1>Alice Campos</h1>
-        <p className="subtitle">🖤 Data Scientist 💜</p>
-        <p className="subtitle">💜 Full-stack developer 🖤</p>
+        <p className="header-role">🖤 Data Scientist 💜</p>
+        <p className="header-role">💜 Full-stack Developer 🖤</p>
       </div>
     </header>
   );

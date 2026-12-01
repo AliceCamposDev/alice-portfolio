@@ -1,43 +1,63 @@
-import placeholder from "/public/assets/project_thumb/placeholder.jpg";
 import "./projectCard.css";
 
+export interface ProjectLink {
+  name: string;
+  url: string;
+}
+
+export interface ProjectCardProps {
+  title?: string;
+  subtitle?: string;
+  img?: string;
+  links?: ProjectLink[];
+  desc?: string;
+}
+
 export default function ProjectCard({
-  title = "Place Holder TTl",
-  subtitle = "place holder subtitle",
-  img = placeholder,
+  title = "Project Title",
+  subtitle = "Project stack",
+  img = "/assets/project_thumb/placeholder.jpg",
   links = [
     { name: "GitHub", url: "https://github.com/alicecamposdev" },
     { name: "Live Demo", url: "https://alicecamposdev.github.io" },
   ],
-  desc = "Place holder for project description",
-}) {
+  desc = "Project description",
+}: ProjectCardProps) {
   return (
-    <div className="project">
-      <div className="vertical">
-        <div className="projectTitle">
-          <p>{title}</p>
-          <p className="subtitle">{subtitle}</p>
-        </div>
-        <div className="lowerPart">
-          <div className="projectImgContainer">
-            <img className="projectImg" src={img} alt={title} />
-          </div>
-          <div className="moreInfo">{desc}</div>
-        </div>
-        <div className="projectLinks">
-          {links.map((link, index) => (
-            <a
-              key={index}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="projectLink"
-            >
-              🔗{link.name}
-            </a>
-          ))}
-        </div>
+    <article className="project-card">
+      <div className="project-card__media">
+        <img
+          className="project-card__img"
+          src={img}
+          alt={title}
+          loading="lazy"
+        />
       </div>
-    </div>
+
+      <div className="project-card__body">
+        <div className="project-card__head">
+          <h3 className="project-card__title">{title}</h3>
+          <span className="project-card__subtitle">{subtitle}</span>
+        </div>
+
+        <p className="project-card__desc">{desc}</p>
+
+        {links.length > 0 && (
+          <div className="project-card__links">
+            {links.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-card__link"
+              >
+                {link.name} ↗
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
   );
 }

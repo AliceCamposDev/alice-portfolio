@@ -1,113 +1,109 @@
-// import placeholder from "../../../public/assets/project_thumb/placeholder.jpg"
-// import d20 from "../../../public/assets/project_thumb/d20.svg"
-// import d4 from "../../../public/assets/project_thumb/d4.svg"
-// import kuromi from "../../../public/assets/project_thumb/kuromi.png"
-// import obsidianLogo from "../../../public/assets/project_thumb/obsidianLogo.png"
-
-import placeholder from "/public/assets/project_thumb/placeholder.jpg";
-import d20 from "/public/assets/project_thumb/d20.svg";
-import d4 from "/public/assets/project_thumb/d4.svg";
-import kuromi from "/public/assets/project_thumb/kuromi.png";
-import obsidianLogo from "/public/assets/project_thumb/obsidianLogo.png";
-import rexxTorneios from "/public/assets/project_thumb/rexxTorneios.png";
-
 import "./projects.css";
-import ProjectCard from "../projectCard/projectCard";
+import ProjectCard, { type ProjectCardProps } from "../projectCard/projectCard";
+
+const PROJECTS: ProjectCardProps[] = [
+  {
+    title: "Obsidian LLM RAG",
+    subtitle: "Python RAG System",
+    img: "/assets/project_thumb/obsidianLogo.png",
+    links: [
+      {
+        name: "GitHub",
+        url: "https://github.com/AliceCamposDev/obsidian-rag",
+      },
+    ],
+    desc: "Python LLM assistant that answers questions based on the context of a given Obsidian Vault.",
+  },
+  {
+    title: "My Portfolio",
+    subtitle: "React · TypeScript",
+    img: "/assets/project_thumb/kuromi.png",
+    links: [
+      {
+        name: "GitHub",
+        url: "https://github.com/AliceCamposDev/alice-portfolio",
+      },
+      {
+        name: "Live Demo",
+        url: "https://alice-portfolio-five.vercel.app/",
+      },
+    ],
+    desc: "Personal front-end to showcase my projects, stack, certifications, and UI kit.",
+  },
+  {
+    title: "Guerrilha Urbana",
+    subtitle: "Angular Web App",
+    img: "/assets/project_thumb/d20.svg",
+    links: [
+      {
+        name: "GitHub",
+        url: "https://github.com/AliceCamposDev/rpg-guerrilha-urbana",
+      },
+      {
+        name: "Live Demo",
+        url: "https://alicecamposdev.github.io/rpg-guerrilha-urbana/",
+      },
+    ],
+    desc: "Angular website for my TTRPG system to help players navigate game material and automate character sheet creation.",
+  },
+  {
+    title: "Guerrilha Urbana Backend",
+    subtitle: "Python · FastAPI",
+    img: "/assets/project_thumb/d4.svg",
+    links: [
+      {
+        name: "GitHub",
+        url: "https://github.com/AliceCamposDev/rpg-guerrilha-urbana-back",
+      },
+      {
+        name: "Live Demo",
+        url: "https://rpg-guerrilha-urbana-back-fastapi.vercel.app/",
+      },
+    ],
+    desc: "Backend to serve the TTRPG rulebook to the front-end as a graph through a REST API.",
+  },
+  {
+    title: "TODO List :/",
+    subtitle: "React · Node.js · MongoDB",
+    img: "/assets/project_thumb/placeholder.jpg",
+    links: [
+      {
+        name: "Front GitHub",
+        url: "https://github.com/AliceCamposDev/Front-TODO-list-Robbyson",
+      },
+      {
+        name: "Back GitHub",
+        url: "https://github.com/AliceCamposDev/Back-TODO-list-Robbyson",
+      },
+    ],
+    desc: "Simple full-stack todo list built with React, Node.js, and MongoDB.",
+  },
+  {
+    title: "Rexx Network",
+    subtitle: "React · TypeScript",
+    img: "/assets/project_thumb/rexxTorneios.png",
+    links: [
+      {
+        name: "GitHub",
+        url: "https://github.com/AliceCamposDev/rexx-network",
+      },
+    ],
+    desc: "Website built to organize custom League of Legends championships.",
+  },
+];
 
 export default function Projects() {
   return (
-    <section className="projects">
-      <h3>Projects</h3>
-      <div className="projectGrid">
-        <ProjectCard
-          title="Obsidian LLM RAG"
-          subtitle="Python RAG System"
-          img={obsidianLogo}
-          links={[
-            {
-              name: "GitHub",
-              url: "https://github.com/AliceCamposDev/obsidian-rag",
-            },
-          ]}
-          desc="Python LLM assistant that answer questions based in the context of a given Obsidian Vault"
-        />
-        <ProjectCard
-          title="My portfolio"
-          subtitle="React website"
-          img={kuromi}
-          links={[
-            {
-              name: "GitHub",
-              url: "https://github.com/AliceCamposDev/alice-portfolio",
-            },
-            {
-              name: "Live demo",
-              url: "https://alice-portfolio-five.vercel.app/",
-            },
-          ]}
-          desc="simple front-end to show my projects I'M NOT A DESIGNER, SORRY"
-        />
-        <ProjectCard
-          title="Guerrilha Urbana"
-          subtitle="Angular website"
-          img={d20}
-          links={[
-            {
-              name: "GitHub",
-              url: "https://github.com/AliceCamposDev/rpg-guerrilha-urbana",
-            },
-            {
-              name: "Live demo",
-              url: "https://alicecamposdev.github.io/rpg-guerrilha-urbana/",
-            },
-          ]}
-          desc="Angular website for my TTRPG system, help players navigate trough game material and automate character sheet creation"
-        />
-        <ProjectCard
-          title="Guerrilha Urbana Backend"
-          subtitle="Python / Fast API"
-          img={d4}
-          links={[
-            {
-              name: "GitHub",
-              url: "https://github.com/AliceCamposDev/rpg-guerrilha-urbana-back",
-            },
-            {
-              name: "Live demo",
-              url: "https://rpg-guerrilha-urbana-back-fastapi.vercel.app/",
-            },
-          ]}
-          desc="Back end to serve the TTRPG book to the front-end as a graph through a API"
-        />
-        {/* <ProjectCard title="Rexx Network coin" subtitle="Cryptocurrency" img={placeholder} /> */}
-        <ProjectCard
-          title="TODO List :/"
-          subtitle="ReacJs NodeJs MongoDb"
-          img={placeholder}
-          links={[
-            {
-              name: "Front GitHub",
-              url: "https://github.com/AliceCamposDev/Front-TODO-list-Robbyson",
-            },
-            {
-              name: "Back GitHub",
-              url: "https://github.com/AliceCamposDev/Back-TODO-list-Robbyson",
-            },
-          ]}
-          desc="simple & boring todo list, using NodeJs, ReactJs n MongoDb"
-        />
-        <ProjectCard
-          title="Rexx Network"
-          subtitle="React TS website"
-          img={rexxTorneios}
-          links={[
-            {
-              name: "GitHub",
-              url: "https://github.com/AliceCamposDev/rexx-network",
-            },
-          ]}
-          desc="website to organize (totally legal) league of legends championships (also never finished)"
-        />
+    <section className="projects section-card" aria-labelledby="projects-title">
+      <div className="section-heading">
+        <h2 id="projects-title">Projects</h2>
+        <span className="section-heading__tag">{PROJECTS.length} repos</span>
+      </div>
+
+      <div className="project-grid">
+        {PROJECTS.map((project) => (
+          <ProjectCard key={project.title} {...project} />
+        ))}
       </div>
     </section>
   );
