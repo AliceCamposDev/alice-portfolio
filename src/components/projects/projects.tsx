@@ -2,6 +2,18 @@ import "./projects.css";
 import ProjectCard, { type ProjectCardProps } from "../projectCard/projectCard";
 
 const PROJECTS: ProjectCardProps[] = [
+    {
+    title: "Sequelei QueryPilot",
+    subtitle: "Tauri · React · Rust · SQL",
+    img: "/assets/project_thumb/sequelei.png",
+    links: [
+      {
+        name: "GitHub",
+        url: "https://github.com/AliceCamposDev/sequelei-query-pilot",
+      },
+    ],
+    desc: "Desktop SQL Server workspace with Monaco Editor, object explorer, and an AI agent that turns natural language into reviewable SQL queries.",
+  },
   {
     title: "Obsidian LLM RAG",
     subtitle: "Python RAG System",
@@ -13,6 +25,22 @@ const PROJECTS: ProjectCardProps[] = [
       },
     ],
     desc: "Python LLM assistant that answers questions based on the context of a given Obsidian Vault.",
+  },
+  {
+    title: "EvoAbyss",
+    subtitle: "React · TypeScript · Genetic AI",
+    img: "/assets/project_thumb/evoAbyss.svg",
+    links: [
+      {
+        name: "GitHub",
+        url: "https://github.com/AliceCamposDev/evo-abys",
+      },
+      {
+        name: "Live Demo",
+        url: "https://evo-abys.vercel.app/",
+      },
+    ],
+    desc: "Bioluminescent creatures evolution simulator powered by a genetic algorithm and real-time canvas rendering.",
   },
   {
     title: "My Portfolio",
