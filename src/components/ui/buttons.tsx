@@ -1,4 +1,17 @@
+import { useState } from "react";
 import type { ThemeMode } from "../../App";
+import {
+  Accordion,
+  Callout,
+  CodePreview,
+  ComparisonTable,
+  FeatureCard,
+  SegmentedTabs,
+  StatCard,
+  type AccordionItemData,
+  type ComparisonRow,
+  type TabOption,
+} from "./kit";
 import "./buttons.css";
 
 type ButtonVariantName = "primary" | "secondary" | "ghost" | "danger";
@@ -120,11 +133,59 @@ interface ButtonsProps {
   onToggleTheme?: () => void;
 }
 
+type DemoTabId = "sql" | "env";
+
+const demoTabs: TabOption<DemoTabId>[] = [
+  { id: "sql", label: "SQL Pipeline", tag: "T-SQL" },
+  { id: "env", label: "LLM Local", tag: ".env" },
+];
+
+const demoCodeByTab: Record<DemoTabId, { title: string; lang: string; code: string }> = {
+  sql: {
+    title: "consulta_exemplo.sql",
+    lang: "T-SQL",
+    code: `select top 100
+    p.IdPedido,
+    c.Nome
+from dbo.Pedidos p with (nolock)
+join dbo.Clientes c with (nolock) on c.Id = p.IdCliente;`,
+  },
+  env: {
+    title: "agent-proxy/.env",
+    lang: "ENV",
+    code: `LLM_PROVIDER=local
+LLM_BASE_URL=http://localhost:11434/v1
+LLM_MODEL=qwen2.5-coder:14b`,
+  },
+};
+
+const demoComparisonRows: ComparisonRow[] = [
+  { feature: "Modo escuro e claro", values: ["Nativo por variáveis", "Manual"] },
+  { feature: "Zero vendor lock-in", values: ["Suportado", "Restrito"] },
+];
+
+const demoAccordionItems: AccordionItemData[] = [
+  {
+    id: "kit-1",
+    question: "Como esses novos componentes funcionam com temas?",
+    answer:
+      "Todos consomem diretamente os tokens CSS de src/index.css, adaptando superfícies, bordas e contraste automaticamente entre modo escuro e claro.",
+  },
+  {
+    id: "kit-2",
+    question: "Onde eles estão sendo utilizados?",
+    answer:
+      "Foram criados para a landing page do Sequelei QueryPilot e adicionados ao UI Kit para reutilização em futuras páginas de produto.",
+  },
+];
+
 export default function Buttons({
   theme = "dark",
   onToggleTheme,
 }: ButtonsProps) {
   const isLight = theme === "light";
+  const [demoTab, setDemoTab] = useState<DemoTabId>("sql");
+  const activeDemoCode = demoCodeByTab[demoTab];
 
   return (
     <div className="ui-kit-preview">
@@ -288,6 +349,109 @@ export default function Buttons({
               </p>
             </article>
           </div>
+        </div>
+      </section>
+
+      {/* Novos componentes adicionados para páginas de produto */}
+      <section
+        className="ui-kit-extensions"
+        aria-label="Componentes de produto e documentação"
+      >
+        <div className="ui-kit-panel ui-kit-panel--full">
+          <h2>Métricas (StatCard)</h2>
+          <div className="ui-kit-stats-row">
+            <StatCard
+              value="100k+"
+              label="Linhas no grid"
+              detail="Indicador primário para números de destaque."
+              tone="primary"
+            />
+            <StatCard
+              value="3 níveis"
+              label="Gestão de risco"
+              detail="Variante secundária da paleta."
+              tone="secondary"
+            />
+            <StatCard
+              value="100% local"
+              label="Privacidade IA"
+              detail="Variante terciária para benefícios técnicos."
+              tone="tertiary"
+            />
+          </div>
+        </div>
+
+        <div className="ui-kit-panel ui-kit-panel--full">
+          <h2>Alertas e Avisos (Callout)</h2>
+          <div className="ui-kit-stack">
+            <Callout tone="info" badge="Info" title="Aviso contextual">
+              Usado para explicar comportamentos, configurações ou dicas técnicas.
+            </Callout>
+            <Callout tone="success" badge="Seguro" title="Estado aprovado">
+              Indica validações bem-sucedidas, como NOLOCK aplicado ou modo offline.
+            </Callout>
+            <Callout tone="warning" badge="Revisão" title="Atenção antes de confirmar">
+              Destaca operações de escrita ou ações que exigem revisão do usuário.
+            </Callout>
+            <Callout tone="danger" badge="Crítico" title="Proteção destrutiva">
+              Bloqueia comandos de alto risco até confirmação explícita.
+            </Callout>
+          </div>
+        </div>
+
+        <div className="ui-kit-panel ui-kit-panel--full">
+          <h2>Abas e Bloco de Código (SegmentedTabs + CodePreview)</h2>
+          <div className="ui-kit-stack">
+            <SegmentedTabs
+              options={demoTabs}
+              value={demoTab}
+              onChange={setDemoTab}
+              ariaLabel="Exemplo de abas segmentadas"
+            />
+            <CodePreview
+              title={activeDemoCode.title}
+              language={activeDemoCode.lang}
+              code={activeDemoCode.code}
+              badge="Interativo"
+              badgeTone="success"
+            />
+          </div>
+        </div>
+
+        <div className="ui-kit-panel ui-kit-panel--full">
+          <h2>Cards de Funcionalidade (FeatureCard)</h2>
+          <div className="ui-kit-feature-row">
+            <FeatureCard
+              eyebrow="Segurança"
+              title="Card com lista de diferenciais"
+              description="Ideal para apresentar recursos técnicos e benefícios em landing pages."
+              highlights={[
+                "Suporta 3 acentos da paleta",
+                "Lista opcional com marcadores",
+              ]}
+              accent="primary"
+            />
+            <FeatureCard
+              eyebrow="Performance"
+              title="Card compacto de recurso"
+              description="Mantém hierarquia visual clara em grids de 2 ou 3 colunas no desktop e 1 coluna no mobile."
+              accent="secondary"
+            />
+          </div>
+        </div>
+
+        <div className="ui-kit-panel ui-kit-panel--full">
+          <h2>Tabela Comparativa (ComparisonTable)</h2>
+          <ComparisonTable
+            columns={["Produto", "Alternativa"]}
+            rows={demoComparisonRows}
+            highlightColumnIndex={0}
+          />
+        </div>
+
+        <div className="ui-kit-panel ui-kit-panel--full">
+          <h2>FAQ / Acordeão (Accordion)</h2>
+          <Accordion items={demoAccordionItems} defaultOpenId="kit-1" />
         </div>
       </section>
     </div>

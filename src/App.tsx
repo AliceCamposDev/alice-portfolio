@@ -14,6 +14,7 @@ import Stacks from "./components/stacks/stacks";
 import Projects from "./components/projects/projects";
 import Certifications from "./components/certifications/certifications";
 import Buttons from "./components/ui/buttons";
+import SequeleiPage from "./components/sequelei/SequeleiPage";
 
 import "./App.css";
 
@@ -60,7 +61,12 @@ function AppLayout() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
 
   const isDark = theme === "dark";
-  const pageName = location.pathname === "/ui-kit" ? "UI KIT" : "PORTFÓLIO";
+  const pageName =
+    location.pathname === "/ui-kit"
+      ? "UI KIT"
+      : location.pathname === "/sequelei"
+        ? "SEQUELEI QUERYPILOT"
+        : "PORTFÓLIO";
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -91,6 +97,14 @@ function AppLayout() {
             }
           >
             Portfólio
+          </NavLink>
+          <NavLink
+            to="/sequelei"
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            Sequelei QueryPilot
           </NavLink>
           <NavLink
             to="/ui-kit"
@@ -125,6 +139,7 @@ function AppLayout() {
         <main className="content-shell">
           <Routes>
             <Route path="/" element={<PortfolioPage />} />
+            <Route path="/sequelei" element={<SequeleiPage />} />
             <Route
               path="/ui-kit"
               element={

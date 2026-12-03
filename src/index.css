@@ -33,6 +33,7 @@
   --color-cyan: #acaad1;
   --color-danger: #fc97b6;
   --color-on-accent: #0b0814;
+  --tag-on-accent-bg: rgba(11, 8, 20, 0.16);
 
   /* Soft Tints */
   --accent-soft: rgba(169, 148, 242, 0.14);
@@ -123,6 +124,7 @@
   --color-cyan: #0891b2;
   --color-danger: #db2777;
   --color-on-accent: #ffffff;
+  --tag-on-accent-bg: rgba(255, 255, 255, 0.2);
 
   /* Soft Tints */
   --accent-soft: rgba(124, 58, 237, 0.1);

@@ -8,6 +8,11 @@ const PROJECTS: ProjectCardProps[] = [
     img: "/assets/project_thumb/sequelei.png",
     links: [
       {
+        name: "Ver produto",
+        url: "/sequelei",
+        internal: true,
+      },
+      {
         name: "GitHub",
         url: "https://github.com/AliceCamposDev/sequelei-query-pilot",
       },
